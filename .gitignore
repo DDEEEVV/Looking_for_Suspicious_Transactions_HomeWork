@@ -1,1 +1,9 @@
 .env
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.env.*
+*.env
+.venv/
+.pytest_cache/

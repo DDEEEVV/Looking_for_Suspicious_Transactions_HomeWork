@@ -1,3 +1,50 @@
+# Transaction review queue
+
+[Interactive report](https://ddeeevv.github.io/Looking_for_Suspicious_Transactions_HomeWork/) · [Analysis](study.py) · [Tests](test_study.py) · [Original work](Data/Queries.sql)
+
+Rank merchant IDs by repeated low-value payments and compare how changing the screening threshold affects review volume.
+
+## What the results show
+
+The $2 screen found zero merchants with repeats. The $5 screen found eight, and the $10 screen found thirteen. Compare the resulting queues before choosing a threshold. The [SQL](screen.sql) runs against an in-memory SQLite table.
+
+![Transaction review queue interactive report](preview.png)
+
+## Explore the results
+
+Open `docs/index.html` in a browser after cloning. Choose a metric, filter rows by label and export the displayed data as CSV. The report works offline.
+
+To rebuild the report and run its tests from this directory, use Python 3.10+ with the standard library.
+
+```sh
+python3 study.py
+python3 -m unittest -v test_study
+```
+
+### Optional Streamlit app
+
+Use a virtual environment for the interactive controls. These dependencies cover the displayed entry point.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-explorer.txt
+python -m streamlit run explorer.py
+```
+
+## Method and limits
+
+Count low-value payments made on the same card at the same merchant on the same calendar month. Only groups with at least two qualifying payments count as repeats. Merchant size affects the count. Flags are review prompts and do not establish fraud.
+
+**Data source** — The original transaction CSV. The public report contains merchant aggregates only.
+
+## Project history
+
+This analysis extends the original coursework. The tests cover the new analysis and its documented fixtures. Legacy notebooks and integrations may require their original environment.
+
+<details>
+<summary>Original project notes and credits</summary>
+
 # Homework Assignment 7: Looking for Suspicious Transactions
 
 ![Credit card fraudster](Images/credit_card_fraudster.png)
@@ -212,4 +259,6 @@ Using the information provided to have created  the code for two Python function
 
     ![Three random selection transactions using Interquartile Range ](Images/three_rantrs_IQR.png)
     ![Three random selection transactions using Interquartile Range ](Images/three_ran7to9trs_IQR.png)
+</details>
+
 </details>
